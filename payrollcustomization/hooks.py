@@ -82,13 +82,13 @@ app_license = "mit"
 # Installation
 # ------------
 
-# before_install = "payrollcustomization.install.before_install"
+before_install = "payrollcustomization.install.before_install"
 # after_install = "payrollcustomization.install.after_install"
 
 # Uninstallation
 # ------------
 
-# before_uninstall = "payrollcustomization.uninstall.before_uninstall"
+before_uninstall = "payrollcustomization.install.before_uninstall"
 # after_uninstall = "payrollcustomization.uninstall.after_uninstall"
 
 # Integration Setup
@@ -137,13 +137,16 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+    # 	"*": {
+    # 		"on_update": "method",
+    # 		"on_cancel": "method",
+    # 		"on_trash": "method"
+    # 	}
+    "Salary Slip": {
+        "before_save": "payrollcustomization.overrides.salary_slip.calculate_timesheet_hours"
+    }
+}
 
 # Scheduled Tasks
 # ---------------
@@ -241,4 +244,3 @@ app_license = "mit"
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
-
